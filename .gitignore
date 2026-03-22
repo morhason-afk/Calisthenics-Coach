@@ -32,10 +32,16 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
 
 # typescript
 *.tsbuildinfo
+
+# Server cohort data (do not commit real user data)
+data/users.json
+data/events.jsonl
+data/auth-codes.json
 next-env.d.ts

@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 20-Min Calisthenics Coach (MVP)
 
-## Getting Started
+Responsive **Next.js** app: onboarding → **WhatsApp verification code** (click-to-chat draft) → personalized plan → **YouTube follow-along** workouts → **mark done** for XP / streaks / badges, plus WhatsApp deep links.
 
-First, run the development server:
+## Run locally
 
 ```bash
+cd calisthenics-coach
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Purpose |
+|----------|---------|
+| `ADMIN_SECRET` | Password for `/analytics` and `/admin/workouts`. |
 
-## Learn More
+No email provider is required. Verification uses **WhatsApp** (`wa.me`) with a pre-filled message to the user’s number containing the 6-digit code. Codes are stored in **`data/auth-codes.json`** (and in-memory) so “send code” and “verify” can run on different Next.js workers — restart `npm run dev` after pulling this change if verification still fails.
 
-To learn more about Next.js, take a look at the following resources:
+## Product flow
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Landing → **Start My 20-Min Plan**
+2. Survey + **WhatsApp number** → **Open WhatsApp & continue** → `/verify-email?phone=…` — enter the code from the WhatsApp draft
+3. After verification → personalized plan → dashboard
+4. **Workout:** opens a **free YouTube** video in a new tab; user returns and **marks done** (effort + streak save if needed)
+5. **WhatsApp** reminder and badge share links (`wa.me`)
+6. **Referral:** `/?ref=challenge` pre-fills onboarding
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Admin analytics
 
-## Deploy on Vercel
+`/analytics` is **not** linked in the public UI. See `ADMIN_TOOLS.md`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Shows **all registered users** (`data/users.json`) and **recent server telemetry** (`data/events.jsonl`) from clients that have completed verification.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Build
+
+```bash
+npm run build
+npm start
+```
